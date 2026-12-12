@@ -21,7 +21,7 @@
     "@stripe/react-stripe-js": "^3.11.0",
     "@stripe/stripe-js": "^5.10.0",
     "axios": "^1.22.0",
-    "dotenv": "^16.6.1",
+    "dotenv": "^18.0.10",
     "firebase": "^12.19.0",
     "nodemailer": "^10.6.4",
     "react": "^18.3.1",
