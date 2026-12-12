@@ -110,7 +110,7 @@ export const createUserProfileDocument = async (userAuth, additionalData) => {
       });
     } catch (error) {
       console.log("error creating user", error.message);
-      throw new Error("Something went wrong. Please try again or contact support.");
+      throw new Error("Something went wrong. Please try again or contact support.", { cause: error });
     }
   }
 
@@ -168,9 +168,9 @@ export const signInWithCredentialsWrapper = async (email, password) => {
     return await signInWithEmailAndPassword(auth, email, password);
   } catch (error) {
     if (error.message === "Firebase: Error (auth/user-not-found).") {
-      throw new Error("The email/password combination is incorrect.");
+      throw new Error("The email/password combination is incorrect.", { cause: error });
     } else {
-      throw new Error("Something went wrong. Please try again or contact support.");
+      throw new Error("Something went wrong. Please try again or contact support.", { cause: error });
     }
   }
 };
@@ -183,9 +183,9 @@ export const signUpWithCredentialsWrapper = async (email, password) => {
   } catch (error) {
     //console.log('error creating user', error.message);
     if (error.message === "Firebase: Error (auth/email-already-in-use).") {
-      throw new Error("The email/password combination is incorrect.");
+      throw new Error("The email/password combination is incorrect.", { cause: error });
     } else {
-      throw new Error("Something went wrong. Please try again or contact support.");
+      throw new Error("Something went wrong. Please try again or contact support.", { cause: error });
     }
   }
 };
@@ -281,7 +281,7 @@ export const checkAndSeedCollections = async () => {
     }
   } catch (error) {
     console.error("❌ Error seeding collections:", error);
-    throw new Error(`Failed to seed collections: ${error.message}`);
+    throw new Error(`Failed to seed collections: ${error.message}`, { cause: error });
   }
 };
 
