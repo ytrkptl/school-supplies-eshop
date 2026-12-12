@@ -25,12 +25,7 @@ const Directory = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    // clear columns
-    let newColumns = {
-      column1: [],
-      column2: [],
-      column3: []
-    };
+    let newColumns;
     const distributeToColumns = (newColumns, modValue) => {
       sections.forEach((section, index) => {
         const columnIndex = index % modValue;
